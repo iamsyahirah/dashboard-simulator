@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESP32 Blynk Notification Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">ESP32 Simulator</div>
+        <p class="muted">Blynk temperature alert demo</p>
+      </div>
+
+      <div class="connection-card">
+        <span class="status-dot online"></span>
+        <div>
+          <strong>Device Online</strong>
+          <small>ESP32-SIM-01</small>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-btn active">Dashboard</button>
+        <button class="nav-btn" id="resetBtn">Reset Simulation</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <small>Local browser simulation</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">IoT MONITORING SYSTEM</p>
+          <h1>Temperature & Buzzer Dashboard</h1>
+        </div>
+        <div class="clock" id="clock">--:--:--</div>
+      </header>
+
+      <section class="grid cards">
+        <article class="card sensor-card">
+          <div class="card-heading">
+            <span>Temperature</span>
+            <span class="badge" id="temperatureBadge">Normal</span>
+          </div>
+          <div class="reading">
+            <span id="temperatureValue">29.0</span>
+            <small>°C</small>
+          </div>
+          <input id="temperatureSlider" type="range" min="20" max="40" value="29" step="0.1" />
+          <div class="range-labels"><span>20°C</span><span>40°C</span></div>
+        </article>
+
+        <article class="card sensor-card">
+          <div class="card-heading">
+            <span>Humidity</span>
+            <span class="badge blue">DHT11</span>
+          </div>
+          <div class="reading">
+            <span id="humidityValue">65</span>
+            <small>%</small>
+          </div>
+          <input id="humiditySlider" type="range" min="30" max="90" value="65" step="1" />
+          <div class="range-labels"><span>30%</span><span>90%</span></div>
+        </article>
+
+        <article class="card status-card">
+          <div class="card-heading">
+            <span>Alert Threshold</span>
+            <span class="badge warning">Blynk Event</span>
+          </div>
+          <div class="threshold-value"><span id="thresholdValue">31.0</span> °C</div>
+          <input id="thresholdSlider" type="range" min="25" max="38" value="31" step="0.5" />
+          <p class="muted">An alert is generated when temperature reaches this value.</p>
+        </article>
+      </section>
+
+      <section class="grid control-grid">
+        <article class="card control-card">
+          <div class="card-heading">
+            <span>Output Status</span>
+            <span id="systemStatus" class="system-state normal-state">NORMAL</span>
+          </div>
+
+          <div class="output-row">
+            <div>
+              <span class="output-icon" id="ledIcon">●</span>
+              <div>
+                <strong>LED</strong>
+                <small id="ledStatus">OFF</small>
+              </div>
+            </div>
+            <div class="switch-display off" id="ledSwitch"><span></span></div>
+          </div>
+
+          <div class="output-row">
+            <div>
+              <span class="output-icon buzzer-icon">◉</span>
+              <div>
+                <strong>Buzzer</strong>
+                <small id="buzzerStatus">OFF</small>
+              </div>
+            </div>
+            <div class="switch-display off" id="buzzerSwitch"><span></span></div>
+          </div>
+
+          <button class="primary-btn" id="silenceBtn">Silence Buzzer</button>
+          <button class="secondary-btn" id="enableBtn">Enable Buzzer Again</button>
+        </article>
+
+        <article class="card blynk-card">
+          <div class="card-heading">
+            <span>Blynk Notification Simulator</span>
+            <span class="blynk-logo">BLYNK</span>
+          </div>
+
+          <div class="phone">
+            <div class="phone-top"></div>
+            <div class="phone-screen">
+              <div class="phone-title">Notifications</div>
+              <div id="notificationList" class="notification-list">
+                <div class="empty-state">
+                  No Blynk notifications yet.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card event-log-card">
+        <div class="card-heading">
+          <span>Simulation Event Log</span>
+          <button class="text-btn" id="clearLogBtn">Clear</button>
+        </div>
+        <div id="eventLog" class="event-log"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
